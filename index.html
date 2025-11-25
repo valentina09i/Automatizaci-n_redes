@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatización de Redes - Artículos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1623;
+      color: #ffffff;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: #102539;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #1d3b57;
+    }
+    nav h2 {
+      color: #4fc1e9;
+      margin: 0;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li button {
+      background: #1d3b57;
+      border: none;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    nav ul li button:hover {
+      background: #4fc1e9;
+      color: #000;
+    }
+
+    header {
+      padding: 30px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: #4fc1e9;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #13293d;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+    .card h3 {
+      color: #4fc1e9;
+      margin-top: 0;
+    }
+    .card p {
+      color: #d7e3f0;
+      line-height: 1.6;
+    }
+
+    .btn-leer {
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #4fc1e9;
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .btn-leer:hover {
+      background: #77d5ff;
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #ffffff;
+      color: #000;
+      width: 80%;
+      max-width: 600px;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .close-btn {
+      background: #d9534f;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .close-btn:hover {
+      background: #c9302c;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #102539;
+      color: #88b9d9;
+      border-top: 2px solid #1d3b57;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR CON BOTONES -->
+  <nav>
+    <h2>AutoNet</h2>
+    <ul>
+      <li><button onclick="scrollToSection('articulos')">Artículos</button></li>
+      <li><button onclick="scrollToSection('about')">Sobre Nosotros</button></li>
+      <li><button onclick="scrollToSection('contacto')">Contacto</button></li>
+    </ul>
+  </nav>
+
+  <header id="articulos">Artículos sobre Automatización de Redes</header>
+
+  <div class="container">
+
+    <!-- CARD 1 -->
+    <div class="card">
+      <h3>Introducción a Ansible</h3>
+      <p>Conceptos básicos para automatizar configuraciones de red.</p>
+      <button class="btn-leer" onclick="openModal('Ansible es una herramienta poderosa para automatizar tareas repetitivas en entornos de red. Permite gestionar configuraciones, ejecutar playbooks y estandarizar procesos operativos, reduciendo errores humanos y mejorando la eficiencia en grandes infraestructuras.')">Leer más</button>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+      <h3>Python + Netmiko</h3>
+      <p>Automatización directa sobre routers y switches.</p>
+      <button class="btn-leer" onclick="openModal('Netmiko es una librería de Python diseñada para simplificar conexiones SSH a dispositivos de red. Permite ejecutar comandos, recolectar configuraciones, realizar copias de seguridad y aplicar cambios masivamente de forma segura y controlada.')">Leer más</button>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+      <h3>Nornir</h3>
+      <p>Orquestación paralela para tareas en múltiples dispositivos.</p>
+      <button class="btn-leer" onclick="openModal('Nornir es un framework de automatización para redes que permite ejecutar tareas en paralelo, gestionar inventarios, validar configuraciones y trabajar de forma escalable en entornos complejos. Es altamente flexible y personalizable.')">Leer más</button>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="card">
+      <h3>Infraestructura como Código</h3>
+      <p>Control total de configuración en tu red.</p>
+      <button class="btn-leer" onclick="openModal('La Infraestructura como Código (IaC) permite manejar configuraciones de red mediante archivos declarativos versionados. Facilita la automatización, la coherencia entre entornos, el control de cambios y la reproducibilidad de configuraciones en toda la infraestructura.')">Leer más</button>
+    </div>
+
+  </div>
+
+  <!-- SECCIÓN ABOUT -->
+  <header id="about">Sobre Nosotros</header>
+  <p style="text-align:center; width:80%; margin:auto; color:#c8d9eb;">
+    Somos una comunidad enfocada en aprendizaje y automatización de redes.
+  </p>
+
+  <!-- SECCIÓN CONTACTO -->
+  <header id="contacto">Contacto</header>
+  <p style="text-align:center; width:80%; margin:auto; color:#c8d9eb;">
+    Escríbenos a: contacto@autonet.com
+  </p>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <p id="modal-text"></p>
+      <button class="close-btn" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <footer>© 2025 - Automatización de Redes</footer>
+
+  <script>
+    function openModal(text) {
+      document.getElementById('modal-text').innerText = text;
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
